@@ -1,0 +1,31 @@
+[[scope]]
+== Scope
+
+This document specifies:
+
+* a signing and verification protocol for authenticating an arbitrary byte
+  sequence together with a payload type string that identifies how that sequence
+  is to be interpreted (the DSSE Protocol);
+* a JSON encoding of the results of that protocol (the DSSE JSON Envelope).
+
+This document defines two conformance claims:
+
+* *DSSE Protocol*;
+* *DSSE JSON Envelope*, which includes the DSSE Protocol.
+
+Naming of conformance claims is specified in Clause 6.
+
+This document does not specify:
+
+* cryptographic signature algorithms or signature formats;
+* key management, public key infrastructure, certificate validation, or trust
+  establishment;
+* in-band negotiation or identification of cryptographic algorithms;
+* payload canonicalization;
+* the semantics, schema, or validity of payload contents beyond the authenticated
+  payload type string;
+* encryption or confidentiality;
+* encodings other than the JSON envelope defined herein (other encodings may be
+  used with the DSSE Protocol but are outside the scope of this edition);
+* application policy such as which keys are trusted, which payload types are
+  accepted, or the threshold `t` used in multi-signature verification.

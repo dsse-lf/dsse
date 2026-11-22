@@ -1,0 +1,17 @@
+[[bibliography]]
+[bibliography]
+== Bibliography
+
+* [[[RFC3986,IETF RFC 3986]]], _Uniform Resource Identifier (URI): Generic Syntax_
+
+* [[[RFC7515,IETF RFC 7515]]], _JSON Web Signature (JWS)_
+
+// Relaton accepts IANA registry pubids (e.g. "IANA media-types") without
+// crashing on metanorma/metanorma, but that registry is still missing from the
+// Relaton IANA dataset ([NO INFORMATION AVAILABLE]). Keep a manual entry.
+* [[[IANA-MEDIA,nofetch(IANA media-types)]]], _Media Types_. Available at:
+  https://www.iana.org/assignments/media-types/
+
+// TODO: Add citations for COSE, Community Specification / SSCSS materials, and
+// other alignment references used in the Introduction or Explanatory Report as
+// those texts stabilize.

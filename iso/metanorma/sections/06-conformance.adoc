@@ -1,0 +1,64 @@
+[[conformance]]
+== Conformance
+
+// Note: this was 100% LLM-generated, apart from this note. It was based on a
+// conversation with the LLM that included discussions of the separate profiles
+// for DDSE Protocol and DSSE JSON Envelope. This is pseudo-boilerplate; it just
+// identifies what a specific conformance claim means.
+
+[[conformance-general]]
+=== General
+
+This document defines the following conformance claims. A claim of conformance
+shall identify the profile by name. There is no default profile.
+
+[[conformance-protocol]]
+=== DSSE Protocol
+
+An implementation claiming conformance to the *DSSE Protocol* as a *Signer*
+shall implement the signing procedure of <<protocol-signing>>, including
+construction of PAE as specified in <<protocol-pae>> and the signature
+definition of <<protocol-signature-def>>.
+
+An implementation claiming conformance to the *DSSE Protocol* as a *Verifier*
+shall implement the verification procedure of <<protocol-verification>>,
+including the requirement that verified `SERIALIZED_BODY` bytes provided to the
+application are exactly those verified.
+
+An implementation that claims multi-signature verification under the DSSE
+Protocol shall additionally implement <<protocol-multisig>>. Multi-signature
+verification is not required for DSSE Protocol Verifier conformance unless that
+capability is claimed.
+
+NOTE: DSSE Protocol conformance does not require the JSON envelope, does not
+select cryptographic algorithms, and does not by itself provide cross-vendor
+byte-level interoperability of encoded messages.
+
+[[conformance-json]]
+=== DSSE JSON Envelope
+
+An implementation claiming conformance to the *DSSE JSON Envelope* as a *Signer*
+shall conform to the DSSE Protocol as a Signer and shall produce JSON envelopes
+as specified in Clause 5.
+
+An implementation claiming conformance to the *DSSE JSON Envelope* as a
+*Verifier* shall conform to the DSSE Protocol as a Verifier and shall parse JSON
+envelopes as specified in Clause 5, including acceptance of both Base64
+alphabets, not failing solely because of members not specified in Clause 5, and
+ignoring members that it does not recognize.
+
+Claiming DSSE JSON Envelope conformance implies DSSE Protocol conformance for
+each claimed role.
+
+[[conformance-naming]]
+=== Naming of claims
+
+Products, test reports, and procurement language that assert conformance to this
+document shall state at least:
+
+* the profile name (`DSSE Protocol` or `DSSE JSON Envelope`);
+* the role (`Signer`, `Verifier`, or both);
+* whether multi-signature verification is claimed, when applicable.
+
+There is no default profile. A claim that does not name the profile does not
+conform to this clause.

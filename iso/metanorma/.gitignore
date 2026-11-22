@@ -1,0 +1,16 @@
+document.xml
+document.html
+document-alt.html
+document.alt.html
+document.doc
+document.docx
+document.err
+document.err.html
+document.presentation.xml
+document.asciidoc.log.txt
+document*.rxl
+relaton/
+iev/
+_site/
+.metanorma/
+*.pdf
