@@ -1,0 +1,9 @@
+---
+metanorma:
+  source:
+    files:
+      - document.adoc
+
+  collection:
+    organization: "Software Supply Chain Security Series / DSSE Working Group"
+    name: "DSSE ISO Working Draft"

@@ -1,0 +1,171 @@
+[[protocol]]
+== DSSE Protocol
+
+[[protocol-general]]
+=== General
+
+This clause specifies the abstract DSSE Protocol: the pre-authentication
+encoding, the signing and verification procedures, and rules for the optional
+key identifier. Requirements in this clause do not depend on JSON or on any
+other particular encoding of protocol results.
+
+NOTE: An application that uses a non-JSON encoding of protocol results can still
+conform to the DSSE Protocol profile (see Clause 6).
+
+[[protocol-parameters]]
+=== Parameters
+
+The protocol uses the following parameters.
+
+[[protocol-serialized-body]]
+==== Serialized body
+
+`SERIALIZED_BODY` is an arbitrary byte sequence. It shall be authenticated.
+
+[[protocol-payload-type]]
+==== Payload type
+
+`PAYLOAD_TYPE` is a string. It shall be authenticated. It shall uniquely and
+unambiguously identify how `SERIALIZED_BODY` is to be interpreted, including both
+encoding, schema, and semantic meaning.
+
+`PAYLOAD_TYPE` is opaque and case-sensitive for the purposes of this protocol.
+
+To reduce collisions among applications, `PAYLOAD_TYPE` should be either:
+
+* a media type (also known as a MIME type or content type) that identifies both
+  encoding and schema, and not a generic type such as `application/json`;
+* a URI.
+
+EXAMPLE 1: `application/vnd.in-toto+json`
+
+EXAMPLE 2: `https://example.com/MyMessage/v1-json`
+
+When a media type is used, it should be lowercase. When a URI is used, it should
+be case-normalized as described in IETF RFC 3986, and it should resolve to a
+human-readable description, but it may be unresolvable.
+
+[[protocol-keyid]]
+==== Key identifier
+
+`KEYID` is an optional string. It shall not be authenticated by this protocol.
+It may be used only as a hint to narrow the selection of keys tried during
+verification. It shall not be used for security decisions.
+
+NOTE: Cryptographic algorithms, key formats, and the interpretation of `KEYID`
+are agreed out of band by the signer and verifier, or by the applying
+application standard.
+
+[[protocol-functions]]
+=== Functions
+
+[[protocol-pae]]
+==== Pre-authentication encoding
+
+`PAE(type, body)` denotes the pre-authentication encoding of byte sequences
+`type` and `body`, defined as the concatenation:
+
+[source]
+----
+PAE(type, body) = "DSSEv1" + SP + LEN(type) + SP + type + SP + LEN(body) + SP + body
+----
+
+where:
+
+* `+` denotes concatenation of byte sequences;
+* `SP` is the ASCII space character (byte value `0x20`);
+* `"DSSEv1"` is the ASCII byte sequence
+  `0x44 0x53 0x53 0x45 0x76 0x31`;
+* `LEN(s)` is the ASCII decimal encoding of the byte length of `s`, with no
+  leading zeros.
+
+[[protocol-sign]]
+==== Sign
+
+`Sign(m)` denotes a digital signature over byte sequence `m`. The signature
+algorithm and format are outside the scope of this document and shall be agreed
+out of band by the signer and verifier (or by the applying application
+standard).
+
+[[protocol-utf8]]
+==== UTF-8 encoding
+
+`UTF8(s)` denotes the UTF-8 encoding of string `s` as specified in
+<<RFC3629>>.
+
+[[protocol-signature-def]]
+=== Signature definition
+
+A DSSE signature value is defined as:
+
+[source]
+----
+SIGNATURE = Sign(PAE(UTF8(PAYLOAD_TYPE), SERIALIZED_BODY))
+----
+
+[[protocol-signing]]
+=== Signing procedure
+
+Prior to signing, the signer and verifier shall agree out of band on
+`PAYLOAD_TYPE` and on the cryptographic details used by `Sign`, and may agree on
+a `KEYID` convention.
+
+To sign:
+
+. Serialize the message according to `PAYLOAD_TYPE`. Call the result
+  `SERIALIZED_BODY`.
+. Compute `SIGNATURE = Sign(PAE(UTF8(PAYLOAD_TYPE), SERIALIZED_BODY))`.
+. Optionally, compute a `KEYID`.
+. Encode and transmit `SERIALIZED_BODY`, `PAYLOAD_TYPE`, `SIGNATURE`, and
+  `KEYID` using an encoding agreed with the verifier.
+
+NOTE: When the DSSE JSON Envelope profile is used, encoding and transmission
+follow Clause 5.
+
+[[protocol-verification]]
+=== Verification procedure
+
+To verify a single signature:
+
+. Receive and decode `SERIALIZED_BODY`, `PAYLOAD_TYPE`, `SIGNATURE`, and
+  optional `KEYID`. If decoding fails, verification shall fail.
+. Optionally, filter acceptable public keys using `KEYID` as a non-authoritative
+  hint only.
+. Verify `SIGNATURE` against `PAE(UTF8(PAYLOAD_TYPE), SERIALIZED_BODY)`. If
+  cryptographic verification fails, verification shall fail.
+. If `PAYLOAD_TYPE` is not among the types accepted by local application policy,
+  verification shall fail.
+. Only after successful verification, provide the verified `SERIALIZED_BODY`
+  (and `PAYLOAD_TYPE`) to the application layer for parsing according to
+  `PAYLOAD_TYPE`. If that parsing fails, the application may reject the message;
+  such rejection is outside the cryptographic verification result of this
+  protocol.
+
+The implementation shall ensure that the same `SERIALIZED_BODY` byte sequence
+that was verified is the sequence provided to the application layer. In
+particular, the implementation shall not re-decode or re-parse an enclosing
+encoding after verification in order to obtain a different payload byte sequence
+for application use.
+
+[[protocol-multisig]]
+=== Multi-signature verification
+
+Multi-signature verification is a conditional feature (see Clause 6).
+
+A `(t, n)` multi-signature result is valid if the enclosed signatures verify
+against at least `t` of `n` unique trusted public keys, where `t` and the
+trusted key set are determined by application policy.
+
+When multi-signature verification is claimed, the verifier shall:
+
+. Receive and decode `SERIALIZED_BODY`, `PAYLOAD_TYPE`, and the set of
+  `(SIGNATURE, KEYID)` pairs. If decoding fails, verification shall fail.
+. For each pair, optionally filter acceptable public keys using `KEYID` as a
+  non-authoritative hint only; verify `SIGNATURE` against
+  `PAE(UTF8(PAYLOAD_TYPE), SERIALIZED_BODY)`; if verification succeeds, add the
+  accepted public key to the set `ACCEPTED_KEYS`; stop early if the number of
+  unique keys in `ACCEPTED_KEYS` is greater than or equal to `t`.
+. If the number of unique keys in `ACCEPTED_KEYS` is less than `t`, verification
+  shall fail.
+. Apply the same `PAYLOAD_TYPE` acceptance and verified-bytes delivery rules as
+  in <<protocol-verification>>.

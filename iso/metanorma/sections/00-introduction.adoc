@@ -1,0 +1,28 @@
+[[introduction]]
+== Introduction
+
+Digital signatures are widely used to authenticate software supply chain
+artefacts and other typed messages. Existing formats are often either fragile
+(raw signatures without authenticated type context), dependent on
+canonicalization, JSON-specific, or complex enough that implementations have
+repeatedly been insecure in practice.
+
+The Dead Simple Signing Envelope (DSSE) specifies a minimal framing layer:
+
+* a pre-authentication encoding (PAE) that binds a payload type string to an
+  arbitrary byte payload before signing;
+* signing and verification procedures over that encoding;
+* an optional JSON encoding (the JSON envelope) for exchanging those results
+  where a common wire format is desired.
+
+Cryptographic algorithms, key management, and trust decisions are deliberately
+outside the scope of this document. They are supplied by the application or
+profile that uses DSSE (for example software update frameworks, attestation
+systems, or OEM-specific profiles).
+
+This document defines two separately claimable conformance profiles so that
+implementations that cannot or choose not to use JSON (for example constrained
+devices) can still claim conformance to the protocol, while ecosystems that
+exchange JSON envelopes can claim the JSON envelope profile.
+
+NOTE: This Introduction is informative.
