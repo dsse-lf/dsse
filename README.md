@@ -65,6 +65,12 @@ tags. The `master` branch points to the latest release. Changes to the
 specification are submitted against the `devel` branch, and are merged into
 `master` when they are ready to be released.
 
+## Roadmap
+
+In November of DSSE joined the [Software Supply Chain Security Series](https://software-supply-chain-security-series.github.io/) in the JDF and also officially joined the Linux Foundation.  
+
+Our goal in 2027 is to put 1.0.2 through ISO certification.
+
 ## Governance & Licensing
 - [Scope](governance/02-scope.md)
 - [Notices](governance/03-notices.md)
