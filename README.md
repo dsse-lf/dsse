@@ -50,6 +50,7 @@ etc. -->
 *   [GUAC](https://guac.sh/) [supports DSSE entries](https://github.com/guacsec/guac/blob/main/pkg/ingestor/parser/dsse/parser_dsse.go) as a data type
 *   [OpenClaw](https://github.com/openclaw/openclaw) adopted DSSE for signing and verifying hosted skill and plugin feeds ([implementation](https://github.com/openclaw/openclaw/pull/98299))
 *   [JFrog](https://jfrog.com/) has a [free DSSE Attestation Online Decoder Tool](https://dsse.io/)
+*   [Vestige](https://github.com/samvallad33/vestige) signs local coding-agent test runs and PR proof bundles as Ed25519 DSSE envelopes verified offline in CI by [proof-carrying-pr-action](https://github.com/samvallad33/proof-carrying-pr-action)
 
 ## How can we use it?
 
