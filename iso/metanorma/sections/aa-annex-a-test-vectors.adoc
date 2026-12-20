@@ -1,0 +1,45 @@
+[[AnnexA]]
+[appendix,obligation=informative]
+== Test vectors
+
+NOTE: This annex is informative. Cryptographic algorithms shown for illustration
+are not required for conformance to this document.
+
+// Note: adapted from community text by LLM, reviewed by a human.
+
+[[AnnexA-pae]]
+=== PAE construction
+
+With:
+
+* `SERIALIZED_BODY` equal to the ASCII bytes of `hello world`;
+* `PAYLOAD_TYPE` equal to `http://example.com/HelloWorld`;
+
+the PAE byte sequence, interpreted as ASCII, is:
+
+[source]
+----
+DSSEv1 29 http://example.com/HelloWorld 11 hello world
+----
+
+[[AnnexA-json]]
+=== Illustrative JSON envelope
+
+The following JSON envelope illustrates encoding of the same payload and an
+example signature value. The signature algorithm used to produce the example is
+outside the scope of this document and is not a conformance requirement.
+
+[source,json]
+----
+{
+  "payload": "aGVsbG8gd29ybGQ=",
+  "payloadType": "http://example.com/HelloWorld",
+  "signatures": [{
+    "sig": "A3JqsQGtVsJ2O2xqrI5IcnXip5GToJ3F+FnZ+O88SjtR6rDAajabZKciJTfUiHqJPcIAriEGAHTVeCUjW2JIZA=="
+  }]
+}
+----
+
+NOTE: Additional accept/reject vectors for Base64 alphabets, missing required
+members, presence of additional members, and multi-signature thresholds should
+be added before submission to strengthen the PAS testability narrative.

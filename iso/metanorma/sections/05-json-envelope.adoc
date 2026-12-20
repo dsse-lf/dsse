@@ -1,0 +1,103 @@
+[[json-envelope]]
+== DSSE JSON Envelope
+
+[[json-envelope-general]]
+=== General
+
+This clause specifies the JSON envelope encoding of DSSE Protocol results. It
+applies when conformance to the DSSE JSON Envelope profile is claimed (see
+Clause 6).
+
+NOTE: Other encodings of protocol results are permitted for DSSE Protocol
+conformance but are outside the scope of this edition.
+
+[[json-envelope-structure]]
+=== Structure
+
+A JSON envelope shall be a JSON object with the following members:
+
+`payload`:: Base64 encoding of `SERIALIZED_BODY` (see <<json-envelope-base64>>).
+`payloadType`:: The `PAYLOAD_TYPE` string.
+`signatures`:: A JSON array of one or more signature objects.
+
+Each signature object shall contain:
+
+`sig`:: Base64 encoding of `SIGNATURE`.
+`keyid`:: Optional `KEYID` string.
+
+EXAMPLE — Single signature:
+
+[source,json]
+----
+{
+  "payload": "<Base64(SERIALIZED_BODY)>",
+  "payloadType": "<PAYLOAD_TYPE>",
+  "signatures": [{
+    "keyid": "<KEYID>",
+    "sig": "<Base64(SIGNATURE)>"
+  }]
+}
+----
+
+EXAMPLE — Multiple signatures:
+
+[source,json]
+----
+{
+  "payload": "<Base64(SERIALIZED_BODY)>",
+  "payloadType": "<PAYLOAD_TYPE>",
+  "signatures": [{
+      "keyid": "<KEYID_1>",
+      "sig": "<SIG_1>"
+    }, {
+      "keyid": "<KEYID_2>",
+      "sig": "<SIG_2>"
+  }]
+}
+----
+
+NOTE: Multiple signatures in one envelope are equivalent to separate envelopes
+that share the same payload and payload type, for the purposes of independent
+single-signature verification. Threshold multi-signature verification, when
+claimed, follows <<protocol-multisig>>.
+
+[[json-envelope-base64]]
+=== Base64 encoding
+
+Base64 encoding shall be as specified in <<RFC4648>>. Either the standard
+alphabet or the URL-safe alphabet may be used by signers. Verifiers shall accept
+both.
+
+[[json-envelope-parsing]]
+=== Parsing rules
+
+The members `payload`, `payloadType`, and `signatures` shall be present. Each
+element of `signatures` shall contain a `sig` member.
+
+The `keyid` member of a signature object may be omitted. An omitted `keyid`
+shall be treated the same as a present `keyid` with an empty string value.
+
+Producers may include members in the JSON envelope in addition to those
+specified in this clause.
+
+A consumer conforming to this document shall not fail to parse or verify an
+envelope solely because it contains members not specified in this clause.
+
+A consumer shall ignore members that it does not recognize. Recognition of
+members beyond those specified in this clause, and any processing of those
+members, is outside the scope of this document.
+
+NOTE: Application profiles may define additional members (for example
+certificate chains or timestamp claims). Consumers that implement such a
+profile may process those members; other consumers ignore them. Additional
+members are not authenticated by the DSSE Protocol.
+
+// TODO: Align empty-string vs omit rules with deployed implementations when
+// clarifying the community `envelope.md` "REQUIRED even if empty" language.
+
+[[json-envelope-other]]
+=== Other encodings
+
+Applications may encode DSSE Protocol results in formats other than the JSON
+envelope without invalidating a signature over PAE, provided the verified byte
+sequences match. Such encodings are outside the scope of this edition.

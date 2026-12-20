@@ -1,0 +1,53 @@
+[[terms]]
+== Terms and definitions
+
+// Metanorma-ISO inserts the standard "For the purposes of this document…"
+// and ISO/IEC terminology-database boilerplate automatically. Do not duplicate
+// that text here.
+
+// Note from a human: these definitions were initially LLM-generated based on
+// the community spec, then reviewed and edited by a human.
+
+[[term-payload-type]]
+=== payload type
+
+opaque, case-sensitive string that identifies (but does not document) how a
+serialized body is to be interpreted, including encoding, schema, and semantic
+meaning
+
+[[term-serialized-body]]
+=== serialized body
+
+arbitrary byte sequence that is authenticated together with a payload type
+
+[[term-pae]]
+=== pre-authentication encoding
+PAE
+
+byte sequence constructed from a payload type and a serialized body according to
+Clause 4, over which a digital signature is computed
+
+[[term-keyid]]
+=== key identifier
+keyid
+
+optional, unauthenticated hint that may be used only to narrow the set of keys
+considered during verification
+
+[[term-json-envelope]]
+=== JSON envelope
+
+JSON object that encodes a serialized body, payload type, and one or more
+signatures as specified in Clause 5
+
+[[term-dsse-protocol]]
+=== DSSE Protocol
+
+conformance profile defined in Clause 6 covering the abstract signing and
+verification procedures of Clause 4
+
+[[term-dsse-json-envelope]]
+=== DSSE JSON Envelope
+
+conformance profile defined in Clause 6 covering Clause 5 together with the
+DSSE Protocol

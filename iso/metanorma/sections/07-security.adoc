@@ -1,0 +1,59 @@
+[[security]]
+== Security considerations
+
+NOTE: This clause is informative.
+
+[[security-layering]]
+=== Layering
+
+This document specifies a framing layer. Cryptographic algorithms, key
+distribution, and trust policy belong to the applying application or profile.
+Two independent DSSE Protocol implementations are not expected to interoperate
+on cryptographic choice without that additional agreement.
+
+[[security-verified-bytes]]
+=== Verified bytes and re-parsing
+
+Verification authenticates a specific `SERIALIZED_BODY` byte sequence together
+with `PAYLOAD_TYPE`. Providing different bytes to the application after
+verification (for example by re-parsing an envelope) defeats the authentication
+guarantee and has led to vulnerabilities in related designs. The Protocol
+Verifier requirements in Clause 4 address this class of error.
+
+[[security-keyid]]
+=== Key identifiers
+
+`KEYID` is not authenticated and is not suitable as proof of key identity,
+algorithm, or authorization. Using `KEYID` only to order or filter candidate
+keys for cryptographic verification limits the impact of a forged or mistaken
+hint.
+
+[[security-other-envelope-members]]
+=== Other envelope members
+
+The DSSE JSON Envelope permits implementors to add arbitrary extra members. These
+members are not authenticated by the DSSE Protocol, and therefore should be used
+only for purposes that do not rely on authentication.
+
+[[security-payload-type]]
+=== Payload type
+
+Authenticating `PAYLOAD_TYPE` mitigates confusion attacks in which a payload is
+interpreted under the wrong schema or encoding. Application policy should reject
+unexpected types. Generic types such as `application/json` weaken this
+protection when multiple schemas share the same media type.
+
+[[security-no-alg]]
+=== Absence of in-band algorithm identifiers
+
+This document does not carry an in-band algorithm identifier. Algorithm agility
+and algorithm identity, where required, are the responsibility of the applying
+application. That design avoids a class of failures associated with complex
+signature formats that embed algorithm choices that implementations fail to
+validate against the verification key.
+
+[[security-canonicalization]]
+=== Canonicalization
+
+This document does not rely on payload canonicalization. The serialized body is
+authenticated as an opaque byte sequence.

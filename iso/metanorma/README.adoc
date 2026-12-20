@@ -1,0 +1,34 @@
+= DSSE ISO Metanorma working draft
+
+This directory holds the Metanorma (ISO flavor) source for the DSSE
+International Standard working draft.
+
+== Layout
+
+* `document.adoc` — document header and section includes
+* `sections/` — Foreword, Introduction, Scope, Normative references, Terms,
+  Protocol, JSON Envelope, Conformance, Security considerations, informative
+  test-vector annex, Bibliography
+* `metanorma.yml` — Metanorma site/collection config
+* `Makefile` — local or Docker builds
+
+`:docnumber:` in `document.adoc` is a placeholder (`00000`) until JDF / JTC 1
+assigns a number for PAS transposition.
+
+== Build
+
+With Metanorma installed locally:
+
+[source,sh]
+----
+make html
+----
+
+With Docker (no local install):
+
+[source,sh]
+----
+METANORMA_DOCKER=1 make html
+----
+
+Other targets: `make xml`, `make doc` (n.b.: ISO is moving away from MS Word, this probably isn't needed), `make clean`.
